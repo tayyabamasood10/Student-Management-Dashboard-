@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduTrack — Student Management Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Hamburger (mobile) -->
+  <button class="hamburger" id="hamburger" aria-label="Open menu">☰</button>
+
+  <!-- ─── SIDEBAR ─────────────────────────────────────────── -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">🎓</div>
+      <div class="logo-text">EduTrack</div>
+    </div>
+
+    <p class="nav-label">Features</p>
+    <div class="nav-item active"><span class="icon">🏠</span> Dashboard</div>
+    <div class="nav-item"><span class="icon">👩‍🎓</span> Students</div>
+    <div class="nav-item"><span class="icon">📚</span> Courses</div>
+    <div class="nav-item"><span class="icon">📊</span> Reports</div>
+    <div class="nav-item"><span class="icon">🗓️</span> Schedule</div>
+
+    
+  </aside>
+
+  <!-- ─── MAIN ─────────────────────────────────────────────── -->
+  <main class="main">
+
+    <!-- Topbar -->
+    <div class="topbar">
+      <div class="topbar-left">
+        <h1>Student Dashboard</h1>
+        <p id="dateStr">Loading date…</p>
+      </div>
+      <div class="topbar-right">
+        <div class="clock-chip" id="clockDisplay">00:00:00</div>
+        <button class="avatar-btn">👤</button>
+      </div>
+    </div>
+
+    <!-- Stat Cards -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon blue">👥</div>
+        <div class="stat-val" id="statTotal">0</div>
+        <div class="stat-label">Total Students</div>
+        <div class="stat-badge info">📈 Enrolled</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon green">📚</div>
+        <div class="stat-val" id="statCourses">0</div>
+        <div class="stat-label">Courses Active</div>
+        <div class="stat-badge up">✅ Running</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon rose">🎂</div>
+        <div class="stat-val" id="statAvgAge">–</div>
+        <div class="stat-label">Avg. Student Age</div>
+        <div class="stat-badge info">📊 Average</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon purple">🏆</div>
+        <div class="stat-val" id="statNewest">–</div>
+        <div class="stat-label">Latest Enrolled</div>
+        <div class="stat-badge up">🆕 New</div>
+      </div>
+    </div>
+
+    <!-- Mid Row: Form + Timer -->
+    <div class="mid-grid">
+
+      <!-- Add Student Form -->
+      <div class="card">
+        <div class="card-title"><span>✏️</span> Add New Student</div>
+        <div class="form-row">
+          <div class="field">
+            <label>Full Name</label>
+            <input type="text" id="inp-name" placeholder="e.g. Sarah Khan" />
+          </div>
+          <div class="field" style="max-width:90px">
+            <label>Age</label>
+            <input type="number" id="inp-age" placeholder="20" min="5" max="60" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label>Course</label>
+            <select id="inp-course">
+              <option value="">Select a course…</option>
+              <option>Web Development</option>
+              <option>Data Science</option>
+              <option>UI/UX Design</option>
+              <option>Cybersecurity</option>
+              <option>Artificial Intelligence</option>
+              <option>Cloud Computing</option>
+              <option>Mobile Development</option>
+              <option>Game Development</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Grade / Level</label>
+            <select id="inp-grade">
+              <option>Beginner</option>
+              <option>Intermediate</option>
+              <option>Advanced</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn-add" onclick="addStudent()">
+          ➕ Enroll Student
+        </button>
+      </div>
+
+      <!-- Study Timer -->
+      <div class="card timer-card">
+        <div class="card-title" style="justify-content:center"><span>⏱️</span> Study Timer</div>
+
+        <div class="timer-mode-row">
+          <button class="mode-pill active" onclick="setMode(25,0,this)">🍅 25 min</button>
+          <button class="mode-pill" onclick="setMode(5,0,this)">☕ 5 min</button>
+          <button class="mode-pill" onclick="setMode(15,0,this)">😴 15 min</button>
+        </div>
+
+        <div class="timer-ring">
+          <svg width="150" height="150" viewBox="0 0 150 150">
+            <defs>
+              <linearGradient id="timerGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%"   stop-color="#4b9cf5"/>
+                <stop offset="100%" stop-color="#9b7ef8"/>
+              </linearGradient>
+            </defs>
+            <circle class="ring-bg" cx="75" cy="75" r="65" />
+            <circle class="ring-fg" cx="75" cy="75" r="65" id="timerRing" />
+          </svg>
+          <div class="timer-text">
+            <div class="timer-time" id="timerDisplay">25:00</div>
+            <div class="timer-label" id="timerStatus">Ready</div>
+          </div>
+        </div>
+
+        <div class="timer-btns">
+          <button class="timer-btn start" id="timerStartBtn" onclick="toggleTimer()">▶ Start</button>
+          <button class="timer-btn reset" onclick="resetTimer()">↺ Reset</button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Student Table -->
+    <div class="card table-card">
+      <div class="table-header">
+        <div class="card-title" style="margin:0"><span>📋</span> Student Records</div>
+        <div class="search-bar">
+          🔍 <input type="text" id="searchInput" placeholder="Search students…" oninput="renderTable()" />
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Name</th>
+              <th>Age</th>
+              <th>Course</th>
+              <th>Level</th>
+              <th>ID</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="studentTableBody"></tbody>
+        </table>
+        <div id="emptyState" class="empty-state">
+          <div class="empty-icon">🎒</div>
+          <p>No students yet. Enroll your first student above!</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Row -->
+    <div class="bottom-grid">
+
+      <!-- Auto Counter -->
+      <div class="card counter-card">
+        <div class="card-title"><span>🔢</span> Auto Counter</div>
+        <div class="counter-label">Session Events</div>
+        <div class="counter-number" id="counterNum">0</div>
+        <div class="counter-controls">
+          <button class="cnt-btn dec" onclick="counterChange(-1)">−</button>
+          <button class="cnt-btn rst" onclick="counterReset()">⟳</button>
+          <button class="cnt-btn inc" onclick="counterChange(1)">+</button>
+        </div>
+        <div class="cnt-speed">Auto-incrementing every 3 s</div>
+      </div>
+
+      <!-- Course Distribution -->
+      <div class="card">
+        <div class="card-title"><span>📊</span> Course Distribution</div>
+        <div class="progress-list" id="courseProgress">
+          <p style="color:var(--muted);font-size:13px;">Add students to see distribution.</p>
+        </div>
+      </div>
+
+      <!-- Quick Info -->
+      <div class="card">
+        <div class="card-title"><span>💡</span> Quick Info</div>
+        <div style="display:flex;flex-direction:column;gap:10px;margin-top:4px;">
+          <div class="info-chip" style="background:var(--sky);text-align:left;padding:12px 14px">
+            <div class="val">🌟 Courses</div>
+            <div class="lbl">We have different IT and tech courses</div>
+          </div>
+          <div class="info-chip" style="background:var(--mint);text-align:left;padding:12px 14px">
+            <div class="val">⚡ Helpful Features</div>
+            <div class="lbl">You ca use Digital Clock · Study Timer · Auto Counter</div>
+          </div>
+          <div class="info-chip" style="background:var(--lavender);text-align:left;padding:12px 14px">
+            <div class="val"> Student management dashboard</div>
+            <div class="lbl">Add students and also enroll in any subject</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Modal -->
+  <div class="modal-overlay" id="modalOverlay" style="display:none" onclick="closeModal(event)">
+    <div class="modal-box" id="modalBox">
+      <div class="modal-avatar" id="modalAvatar">?</div>
+      <div class="modal-name" id="modalName">–</div>
+      <div class="modal-subtitle" id="modalSubtitle">–</div>
+      <div class="modal-info-row">
+        <div class="info-chip">
+          <div class="val" id="modalAge">–</div>
+          <div class="lbl">Age</div>
+        </div>
+        <div class="info-chip">
+          <div class="val" id="modalGrade">–</div>
+          <div class="lbl">Level</div>
+        </div>
+        <div class="info-chip">
+          <div class="val" id="modalId">–</div>
+          <div class="lbl">Student ID</div>
+        </div>
+      </div>
+      <div class="speech-bubble" id="modalSpeech">…</div>
+      <button class="modal-close" onclick="document.getElementById('modalOverlay').style.display='none'">Close</button>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
